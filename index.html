@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7fbf8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>AI PT</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="manifest" href="./manifest.json" />
+  </head>
+  <body>
+    <main class="phone-shell" aria-label="Ứng dụng AI PT trên iPhone">
+      <section class="app-screen">
+        <header class="status-bar" aria-label="Thanh trạng thái iPhone">
+          <span>9:41</span>
+          <span class="dynamic-island"></span>
+          <span class="status-icons">5G ▰</span>
+        </header>
+
+        <section class="top-bar">
+          <div class="brand">
+            <span>AI</span><strong>PT</strong>
+          </div>
+          <button class="icon-button" type="button" aria-label="Thông báo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="dot"></span>
+          </button>
+        </section>
+
+        <section class="profile-strip">
+          <div class="avatar" aria-hidden="true">
+            <span>PT</span>
+          </div>
+          <div>
+            <p class="hello">Chào Minh!</p>
+            <p class="muted">Mục tiêu: <strong id="goalLabel">Giảm mỡ, tăng cơ</strong></p>
+          </div>
+          <div class="streak">
+            <span>12</span>
+            <small>ngày liền tiếp</small>
+          </div>
+        </section>
+
+        <nav class="segment-tabs" aria-label="Chọn tính năng">
+          <button class="active" data-view="home" type="button">Trang chủ</button>
+          <button data-view="plan" type="button">Kế hoạch</button>
+          <button data-view="nutrition" type="button">Ăn uống</button>
+          <button data-view="analysis" type="button">Phân tích</button>
+          <button data-view="progress" type="button">Tiến độ</button>
+        </nav>
+
+        <div class="content">
+          <section class="view active" id="homeView" data-view-panel="home">
+            <div class="section-title">
+              <h1>Hôm nay</h1>
+              <button class="link-button" data-view-jump="plan" type="button">Kế hoạch tuần</button>
+            </div>
+
+            <article class="workout-hero">
+              <div>
+                <span class="chip green">Buổi tập</span>
+                <h2 id="todayWorkout">Upper Body Strength</h2>
+                <div class="meta-row">
+                  <span>6 bài tập</span>
+                  <span>45 phút</span>
+                  <span>Trung bình</span>
+                </div>
+                <p>Nhóm cơ chính<br /><strong>Ngực · Lưng · Vai · Tay sau</strong></p>
+                <button class="primary-action" data-view-jump="plan" type="button">Bắt đầu tập</button>
+              </div>
+              <div class="training-figure" aria-hidden="true">
+                <span class="figure-head"></span>
+                <span class="figure-body"></span>
+                <span class="figure-arm left"></span>
+                <span class="figure-arm right"></span>
+                <span class="figure-leg left"></span>
+                <span class="figure-leg right"></span>
+                <span class="dumbbell"></span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2>Mục tiêu dinh dưỡng hôm nay</h2>
+                <button class="link-button" data-view-jump="nutrition" type="button">Chi tiết</button>
+              </div>
+              <div class="macro-grid">
+                <div class="macro">
+                  <span class="macro-icon fire"></span>
+                  <small>Calorie</small>
+                  <strong>1.650</strong>
+                  <em>/ 2.000 kcal</em>
+                  <span class="bar"><i style="width: 83%"></i></span>
+                  <b>83%</b>
+                </div>
+                <div class="macro">
+                  <span class="macro-icon protein"></span>
+                  <small>Protein</small>
+                  <strong>120g</strong>
+                  <em>/ 140g</em>
+                  <span class="bar"><i style="width: 86%"></i></span>
+                  <b>86%</b>
+                </div>
+                <div class="macro">
+                  <span class="macro-icon carb"></span>
+                  <small>Carb</small>
+                  <strong>160g</strong>
+                  <em>/ 200g</em>
+                  <span class="bar"><i style="width: 80%"></i></span>
+                  <b>80%</b>
+                </div>
+                <div class="macro">
+                  <span class="macro-icon fat"></span>
+                  <small>Chất béo</small>
+                  <strong>50g</strong>
+                  <em>/ 60g</em>
+                  <span class="bar"><i style="width: 83%"></i></span>
+                  <b>83%</b>
+                </div>
+              </div>
+            </article>
+
+            <section class="scan-grid">
+              <button class="scan-card meal" data-view-jump="analysis" data-analysis-tab="meal" type="button">
+                <span>Quét bữa ăn</span>
+                <small>Chụp ảnh món ăn<br />AI ước tính kcal</small>
+                <i class="scan-icon camera"></i>
+              </button>
+              <button class="scan-card motion" data-view-jump="analysis" data-analysis-tab="form" type="button">
+                <span>Kiểm tra động tác</span>
+                <small>Quay video bài tập<br />AI góp ý form</small>
+                <i class="scan-icon video"></i>
+              </button>
+            </section>
+
+            <article class="card compact">
+              <div class="card-head">
+                <h2>Dụng cụ bạn có</h2>
+                <button class="link-button" data-view-jump="plan" type="button">Sửa</button>
+              </div>
+              <div class="equipment-row" id="homeEquipment"></div>
+            </article>
+
+            <article class="safety-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z"/><path d="m8.7 12 2.2 2.2 4.6-5"/></svg>
+              <div>
+                <h2>Lưu ý an toàn</h2>
+                <p>Khởi động 5-10 phút, lắng nghe cơ thể. Dừng lại nếu đau bất thường, chóng mặt, đau ngực hoặc khó thở.</p>
+              </div>
+            </article>
+          </section>
+
+          <section class="view" id="planView" data-view-panel="plan">
+            <div class="section-title">
+              <h1>Kế hoạch tuần</h1>
+              <span class="difficulty" id="difficultyLabel">Trung bình</span>
+            </div>
+
+            <form class="planner card" id="plannerForm">
+              <label>
+                Mục tiêu
+                <select id="goalInput">
+                  <option>Giảm mỡ</option>
+                  <option>Tăng cơ</option>
+                  <option>Tăng sức mạnh</option>
+                  <option>Tăng sức bền</option>
+                  <option>Duy trì sức khỏe</option>
+                </select>
+              </label>
+              <label>
+                Kinh nghiệm
+                <select id="levelInput">
+                  <option>Người mới</option>
+                  <option selected>Trung bình</option>
+                  <option>Nâng cao</option>
+                </select>
+              </label>
+              <label>
+                Buổi/tuần
+                <input id="sessionsInput" type="number" min="2" max="6" value="4" />
+              </label>
+              <label>
+                Phút/buổi
+                <input id="durationInput" type="number" min="20" max="90" step="5" value="45" />
+              </label>
+            </form>
+
+            <article class="card">
+              <h2>Thiết bị hiện có</h2>
+              <div class="toggle-grid" id="equipmentToggles"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2>Bài tập đề xuất</h2>
+                <span id="planSummary">4 buổi · 45 phút</span>
+              </div>
+              <div class="weekly-plan" id="weeklyPlan"></div>
+            </article>
+          </section>
+
+          <section class="view" id="nutritionView" data-view-panel="nutrition">
+            <div class="section-title">
+              <h1>Ăn uống</h1>
+              <span class="difficulty">Ước lượng</span>
+            </div>
+            <article class="card nutrition-advice">
+              <h2>Gợi ý hôm nay</h2>
+              <p id="nutritionAdvice">Ưu tiên protein nạc, rau xanh và tinh bột vừa đủ quanh buổi tập để giữ năng lượng.</p>
+              <div class="meal-list" id="mealList"></div>
+            </article>
+
+            <article class="card">
+              <h2>Tạo gợi ý bữa ăn</h2>
+              <div class="quick-buttons">
+                <button data-meal-goal="Giảm mỡ" type="button">Giảm mỡ</button>
+                <button data-meal-goal="Tăng cơ" type="button">Tăng cơ</button>
+                <button data-meal-goal="Duy trì" type="button">Duy trì</button>
+              </div>
+              <div class="meal-suggestion" id="mealSuggestion"></div>
+            </article>
+          </section>
+
+          <section class="view" id="analysisView" data-view-panel="analysis">
+            <div class="section-title">
+              <h1>Phân tích</h1>
+              <span class="difficulty">Demo AI</span>
+            </div>
+            <div class="analysis-switch" role="tablist" aria-label="Loại phân tích">
+              <button class="active" data-mode="meal" type="button">Ảnh bữa ăn</button>
+              <button data-mode="form" type="button">Video động tác</button>
+            </div>
+
+            <article class="card analysis-panel active" data-analysis-panel="meal">
+              <h2>Ước tính bữa ăn</h2>
+              <p class="muted">Kết quả là ước lượng. Ảnh càng rõ và có vật so sánh khẩu phần thì càng tốt.</p>
+              <label class="upload-box">
+                <input id="mealFile" type="file" accept="image/*" />
+                <span>Tải ảnh bữa ăn</span>
+                <small>JPG, PNG hoặc ảnh chụp từ camera</small>
+              </label>
+              <div class="preview" id="mealPreview"></div>
+              <div class="analysis-result" id="mealResult"></div>
+            </article>
+
+            <article class="card analysis-panel" data-analysis-panel="form">
+              <h2>Góp ý kỹ thuật</h2>
+              <p class="muted">AI không chẩn đoán chấn thương. Nếu đau bất thường, hãy dừng tập và hỏi chuyên gia y tế.</p>
+              <label class="upload-box blue">
+                <input id="formFile" type="file" accept="video/*,image/*" />
+                <span>Tải video/ảnh động tác</span>
+                <small>Squat, plank, deadlift, push-up...</small>
+              </label>
+              <select id="exerciseSelect">
+                <option>Squat</option>
+                <option>Push-up</option>
+                <option>Deadlift</option>
+                <option>Plank</option>
+                <option>Lunge</option>
+              </select>
+              <div class="preview" id="formPreview"></div>
+              <div class="analysis-result" id="formResult"></div>
+            </article>
+          </section>
+
+          <section class="view" id="progressView" data-view-panel="progress">
+            <div class="section-title">
+              <h1>Tiến độ</h1>
+              <span class="difficulty">Theo tuần</span>
+            </div>
+            <article class="card progress-card">
+              <h2>Cập nhật hôm nay</h2>
+              <form id="progressForm" class="progress-form">
+                <label>Cân nặng<input id="weightInput" type="number" step="0.1" value="72.4" /></label>
+                <label>Năng lượng<select id="energyInput"><option>Tốt</option><option>Bình thường</option><option>Mệt</option></select></label>
+                <label>Ngủ<input id="sleepInput" type="number" step="0.5" value="7" /></label>
+                <button class="primary-wide" type="submit">Lưu tiến độ</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <h2>Xu hướng</h2>
+              <div class="chart" id="chart"></div>
+              <p id="adjustmentText" class="adjustment">Bạn đang ổn định. Nếu cảm thấy mệt, giảm 1 hiệp ở bài chính trong buổi tiếp theo.</p>
+            </article>
+          </section>
+        </div>
+
+        <footer class="bottom-nav" aria-label="Điều hướng chính">
+          <button class="active" data-view="home" type="button"><span>⌂</span>Trang chủ</button>
+          <button data-view="plan" type="button"><span>▤</span>Kế hoạch</button>
+          <button data-view="nutrition" type="button"><span>◔</span>Ăn uống</button>
+          <button data-view="analysis" type="button"><span>▣</span>Phân tích</button>
+          <button data-view="progress" type="button"><span>⌁</span>Tiến độ</button>
+        </footer>
+      </section>
+    </main>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
